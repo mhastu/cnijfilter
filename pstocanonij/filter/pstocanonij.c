@@ -892,6 +892,37 @@ char* make_cmd_param(cups_option_t *p_cups_opt, int num_opt,
 			memset(choice, 0, 256);
 			strncpy(choice, p_choice->choice, 255);
 
+			/* Translate standard IPP-compatible media names
+			 * back to the original Canon media identifiers.
+			 */
+			if (!strcmp(p_table->ppd_key, "MediaType"))
+			{
+				if (!strcmp(choice, "PhotographicGlossy"))
+					strcpy(choice, "glossypaper");
+				else if (!strcmp(choice, "PhotographicSemiGloss"))
+					strcpy(choice, "semigloss");
+				else if (!strcmp(choice, "PhotographicHighGloss"))
+					strcpy(choice, "proplatinum");
+				else if (!strcmp(choice, "StationeryLightweight"))
+					strcpy(choice, "plain");
+			}
+
+			/* Apply economy settings for lightweight paper. */
+			{
+				ppd_choice_t *media_choice =
+					ppdFindMarkedChoice(p_ppd, "MediaType");
+
+				if (media_choice &&
+					!strcmp(media_choice->choice, "StationeryLightweight"))
+				{
+					if (!strcmp(p_table->ppd_key, "CNQuality"))
+						strcpy(choice, "4");
+
+					if (!strcmp(p_table->ppd_key, "CNDensity"))
+						strcpy(choice, "-40");
+				}
+			}
+
 			/* Page Size=Custom */
 			if( !strcmp(p_table->ppd_key, "PageSize")
 			 && !strcmp(choice, "Custom") )
@@ -1015,6 +1046,12 @@ char* make_cmd_param(cups_option_t *p_cups_opt, int num_opt,
 						SHORT_EDGE, strlen(SHORT_EDGE) + 1);
 				}
 				// Ignore "None" case.
+			}
+			/* Omit quality argument when automatic quality is selected. */
+			else if (!strcmp(p_table->ppd_key, "CNQuality") &&
+				!strcmp(choice, "Auto"))
+			{
+				/* Let Canon select the appropriate quality automatically. */
 			}
 			/* Any other options (include "PageSize" besides "Custom") */
 			else
