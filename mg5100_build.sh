@@ -217,14 +217,14 @@ symlinkAll () {
     doSymlink "$DESTDIR/lib/libcnbpcnclapi373.so.3.5.0" "/usr/lib" $1
     doSymlink "$DESTDIR/lib/libcnbpess373.so.3.3.3" "/usr/lib" $1
     doSymlink "$DESTDIR/lib/libcnbpcnclbjcmd373.so.3.3.0" "/usr/lib" $1
-    doSymlink "$DESTDIR/lib/libcnbpo373.so.1.0.2" "/usr/lib" $1
+    doSymlink "$DESTDIR/lib/libcnbpo373.so.1.0.1" "/usr/lib" $1
     doSymlink "$DESTDIR/lib/libcnbpcnclui373.so.3.6.0" "/usr/lib" $1
 
     doSymlink "/usr/lib/libcnbpcmcm373.so.8.0.1" "/usr/lib/libcnbpcmcm373.so" $1
     doSymlink "/usr/lib/libcnbpcnclapi373.so.3.5.0" "/usr/lib/libcnbpcnclapi373.so" $1
     doSymlink "/usr/lib/libcnbpess373.so.3.3.3" "/usr/lib/libcnbpess373.so" $1
     doSymlink "/usr/lib/libcnbpcnclbjcmd373.so.3.3.0" "/usr/lib/libcnbpcnclbjcmd373.so" $1
-    doSymlink "/usr/lib/libcnbpo373.so.1.0.2" "/usr/lib/libcnbpo373.so" $1
+    doSymlink "/usr/lib/libcnbpo373.so.1.0.1" "/usr/lib/libcnbpo373.so" $1
     doSymlink "/usr/lib/libcnbpcnclui373.so.3.6.0" "/usr/lib/libcnbpcnclui373.so" $1
 
     doSymlink "/opt/mg5100/lib/libcnnet.so.1.2.0" "/usr/lib" $1
